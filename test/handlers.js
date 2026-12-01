@@ -40,7 +40,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handleRepoPush(request);
-    expect(message).to.be.equal("*John Dow* pushed changes into branch [master](http://repository1.com/master) in repository [Repository 1](http://repository1.com)");
+    expect(message).to.be.equal("<b>John Dow</b> pushed changes into branch <a href=\"http://repository1.com/master\">master</a> in repository <a href=\"http://repository1.com\">Repository 1</a>");
   });
 
   it('should return no message for duplicated repo:push event', function () {
@@ -90,7 +90,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handleIssueCreated(request);
-    expect(message).to.be.equal("*John Dow* created a new issue [#1: Issue 1](http://repository1.com/issues/1)");
+    expect(message).to.be.equal("<b>John Dow</b> created a new issue <a href=\"http://repository1.com/issues/1\">#1: Issue 1</a>");
   });
 
   it('should return issue updated message', function () {
@@ -109,7 +109,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handleIssueUpdated(request);
-    expect(message).to.be.equal("*John Dow* updated issue [#1: Issue 1](http://repository1.com/issues/1)");
+    expect(message).to.be.equal("<b>John Dow</b> updated issue <a href=\"http://repository1.com/issues/1\">#1: Issue 1</a>");
   });
 
   it('should return issue resolved message', function () {
@@ -133,7 +133,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handleIssueUpdated(request);
-    expect(message).to.be.equal("*John Dow* resolved issue [#1: Issue 1](http://repository1.com/issues/1)");
+    expect(message).to.be.equal("<b>John Dow</b> resolved issue <a href=\"http://repository1.com/issues/1\">#1: Issue 1</a>");
   });
 
   it('should return issue comment created message', function () {
@@ -160,7 +160,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handleIssueCommentCreated(request);
-    expect(message).to.be.equal("*John Dow* added a new comment to the issue [#1: Issue 1](http://repository1.com/issues/1#comment-1)");
+    expect(message).to.be.equal("<b>John Dow</b> added a new comment to the issue <a href=\"http://repository1.com/issues/1#comment-1\">#1: Issue 1</a>");
   });
 
   it('should return pull request approved message', function () {
@@ -179,7 +179,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestApproved(request);
-    expect(message).to.be.equal("*John Dow* approved pull request [Pull Request 1](http://repository1.com/pull-requests/1)");
+    expect(message).to.be.equal("<b>John Dow</b> approved pull request <a href=\"http://repository1.com/pull-requests/1\">Pull Request 1</a>");
   });
 
   it('should return pull request created message', function () {
@@ -198,7 +198,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestCreated(request);
-    expect(message).to.be.equal("*John Dow* created a new pull request [Pull Request 1](http://repository1.com/pull-requests/1)");
+    expect(message).to.be.equal("<b>John Dow</b> created a new pull request <a href=\"http://repository1.com/pull-requests/1\">Pull Request 1</a>");
   });
 
   it('should return pull request updated message', function () {
@@ -217,7 +217,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestUpdated(request);
-    expect(message).to.be.equal("*John Dow* updated pull request [Pull Request 1](http://repository1.com/pull-requests/1)");
+    expect(message).to.be.equal("<b>John Dow</b> updated pull request <a href=\"http://repository1.com/pull-requests/1\">Pull Request 1</a>");
   });
 
   it('should return pull request comment created message', function () {
@@ -244,7 +244,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestCommentCreated(request);
-    expect(message).to.be.equal("*John Dow* commented on a pull request [Pull Request 1](http://repository1.com/pull-requests/1#comment-1)");
+    expect(message).to.be.equal("<b>John Dow</b> commented on a pull request <a href=\"http://repository1.com/pull-requests/1#comment-1\">Pull Request 1</a>");
   });
 
   it('should return pull request comment updated message', function () {
@@ -271,7 +271,7 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestCommentUpdated(request);
-    expect(message).to.be.equal("*John Dow* updated comment on a pull request [Pull Request 1](http://repository1.com/pull-requests/1#comment-1)");
+    expect(message).to.be.equal("<b>John Dow</b> updated comment on a pull request <a href=\"http://repository1.com/pull-requests/1#comment-1\">Pull Request 1</a>");
   });
 
   it('should return pull request merged message', function () {
@@ -298,6 +298,6 @@ describe('handlers.js', function() {
         }
     };
     var message = handlers.handlePullRequestMerged(request);
-    expect(message).to.be.equal("*John Dow* merged pull request [Pull Request 1](http://repository1.com/pull-requests/1)");
+    expect(message).to.be.equal("<b>John Dow</b> merged pull request <a href=\"http://repository1.com/pull-requests/1\">Pull Request 1</a>");
   });
 });
