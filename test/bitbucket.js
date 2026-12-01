@@ -45,7 +45,7 @@ describe('butbucket.js', function () {
     var bitbucket = new BitBucketWebHook(sendMessage);
     var response = bitbucket.handle(event, payload);
     expect(response.status).to.equal(200);
-    sinon.assert.calledWith(sendMessage, "*John Dow* pushed changes into branch [master](http://repository1.com/master) in repository [Repository 1](http://repository1.com)");
+    sinon.assert.calledWith(sendMessage, "<b>John Dow</b> pushed changes into branch <a href=\"http://repository1.com/master\">master</a> in repository <a href=\"http://repository1.com\">Repository 1</a>");
   });
 
   it('should not call sendMessage for duplicate repo:push event', function () {
